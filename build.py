@@ -167,9 +167,9 @@ function steps(c,roots,groups){
  lines.push('Standard form: '+polyStr(c)+' = 0');
  lines.push('Degree '+n+', so there are '+n+' roots counting repeats and complex roots.');
  if(n===2){let[a,b,cc]=c,D=b*b-4*a*cc;
-  lines.push('Discriminant D = b² - 4ac = '+fmt(b)+'² - 4('+fmt(a)+')('+fmt(cc)+') = '+fmt(D));
+  lines.push('Discriminant D = b² - 4ac = '+(b<0?'('+fmt(b)+')':fmt(b))+'² - 4('+fmt(a)+')('+fmt(cc)+') = '+fmt(D));
   lines.push(D>0?'D is positive, so two real roots.':D===0?'D is zero, so one repeated root.':'D is negative, so two complex roots.');
-  lines.push('x = (-b ± √D) / 2a = ('+fmt(-b)+' ± √'+fmt(D)+') / '+fmt(2*a));
+  lines.push('x = (-b ± √D) / 2a = ('+fmt(-b)+' ± √'+(D<0?'('+fmt(D)+')':fmt(D))+') / '+fmt(2*a));
   if(D>=0&&Math.abs(Math.sqrt(D)-Math.round(Math.sqrt(D)))<1e-9&&a===1)
    lines.push('It also factors: '+factored(c,groups)+' = 0')}
  else if(n===1){lines.push('Move the constant over and divide: x = '+fmt(roots[0][0]))}
