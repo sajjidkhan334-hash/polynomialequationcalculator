@@ -261,15 +261,17 @@ let startEq=new URLSearchParams(location.search).get('eq');
 if(startEq){$('eq').value=startEq;$('solve').click()}else{buildCoeffs();render()}
 """
 LOGO='<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#ffffff" stroke="#c7d2e0"/><path d="M6 30 Q14 30 17 14 Q19 5 24 5 Q31 5 33 12" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="29" r="2.6" fill="#dc2626"/><circle cx="28" cy="29" r="2.6" fill="#dc2626"/><line x1="5" y1="29" x2="35" y2="29" stroke="#9ca3af" stroke-width="1.6"/></svg>'
+GTM_HEAD="""<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N522VVP5');</script><!-- End Google Tag Manager -->"""
+GTM_BODY="""<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N522VVP5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->"""
 def page(title,desc,body,path="/"):
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>{GTM_HEAD}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(schema)}</script>
-<style>{CSS}</style></head><body>
+<style>{CSS}</style></head><body>{GTM_BODY}
 <header><div class="logo">{LOGO}<span>Polynomial Equation Calculator</span></div>
 <nav><a href="/">Calculator</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></header>
 {body}
