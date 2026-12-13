@@ -265,7 +265,7 @@ GTM_HEAD="""<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[
 GTM_BODY="""<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N522VVP5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->"""
 def page(title,desc,body,path="/"):
     return f"""<!DOCTYPE html>
-<html lang="en"><head>{GTM_HEAD}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>{GTM_HEAD}<meta charset="utf-8"><meta name="google-site-verification" content="_k0mTVfChgwX4WAms9wFQNTEE1dZUQAmqJ__-41vz5k" /><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{BASE}{path}">
