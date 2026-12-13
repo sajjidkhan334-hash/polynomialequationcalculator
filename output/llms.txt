@@ -1,0 +1,3 @@
+# Polynomial Equation Calculator
+Free solver for polynomial equations: all real and complex roots, factored form, steps, graph, derivative and Vieta checks.
+https://polynomialequationcalculator.pages.dev/
