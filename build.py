@@ -23,51 +23,52 @@ schema={"@context":"https://schema.org","@graph":[
 {"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n} for i,n in enumerate(["Quadratic equations","Cubic equations","Quartic equations","Quintic equations","Real roots","Complex roots","Factored form","Graph"])]},
 {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQS]}]}
 CSS="""
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#e8f0e9;background:#22302a;line-height:1.6}
-header{background:#182420;color:#f2f7f0;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:3px solid #d9b45b}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1c2733;background:#ffffff;line-height:1.6}
+header{background:#ffffff;color:#1c2733;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:3px solid #2563eb}
 .logo{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px}.logo svg{flex:none}
-nav a{color:#cfe3d2;text-decoration:none;margin-left:16px;font-size:15px}
+nav a{color:#1d4ed8;text-decoration:none;margin-left:16px;font-size:15px}
 .wrap{max-width:1060px;margin:0 auto;padding:26px 18px 50px}
-h1{font-size:37px;margin:8px 0 4px;color:#fdf6dd;text-align:center}
-.sub{text-align:center;color:#b9cfbc;max-width:680px;margin:0 auto 8px}
-.board{background:#2b3d34;border:2px solid #43584c;border-radius:8px;padding:22px;margin:20px 0;box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
+h1{font-size:37px;margin:8px 0 4px;color:#111827;text-align:center}
+.sub{text-align:center;color:#4b5563;max-width:680px;margin:0 auto 8px}
+.board{background:#ffffff;background-image:linear-gradient(#eef2f7 1px,transparent 1px),linear-gradient(90deg,#eef2f7 1px,transparent 1px);background-size:26px 26px;border:2px solid #c7d2e0;border-radius:10px;padding:22px;margin:20px 0;box-shadow:0 4px 18px rgba(17,24,39,.07);color:#1c2733}
 .eqrow{display:flex;gap:10px;flex-wrap:wrap}
-.eqrow input[type=text]{flex:1;min-width:240px;font-family:'Courier New',monospace;font-size:19px;padding:13px 14px;border:2px dashed #8fb59b;border-radius:6px;background:#1e2c25;color:#fdf6dd}
+.eqrow input[type=text]{flex:1;min-width:240px;font-family:'Courier New',monospace;font-size:19px;padding:13px 14px;border:2px dashed #2563eb;border-radius:6px;background:#ffffff;color:#111827}
 button{font-family:inherit;cursor:pointer}
-.solve{background:#d9b45b;border:0;color:#22302a;font-weight:700;font-size:17px;padding:13px 30px;border-radius:6px}
-.presets{margin:14px 0 4px}.preset{background:transparent;border:1px solid #8fb59b;color:#cfe3d2;border-radius:999px;padding:6px 14px;margin:3px;font-family:'Courier New',monospace;font-size:13px}
-.deg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}
-.deg button{background:#1e2c25;border:1px solid #8fb59b;color:#cfe3d2;border-radius:6px;padding:8px 16px;font-size:15px}
-.deg button.on{background:#d9b45b;color:#22302a;font-weight:700;border-color:#d9b45b}
+.solve{background:#2563eb;border:0;color:#ffffff;font-weight:700;font-size:17px;padding:13px 30px;border-radius:6px}
+.presets{margin:14px 0 4px;color:#374151}.preset{background:#ffffff;border:1px solid #93b4e8;color:#1d4ed8;border-radius:999px;padding:6px 14px;margin:3px;font-family:'Courier New',monospace;font-size:13px}
+.deg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 8px;color:#374151}
+.deg button{background:#ffffff;border:1px solid #93b4e8;color:#1d4ed8;border-radius:6px;padding:8px 16px;font-size:15px}
+.deg button.on{background:#2563eb;color:#ffffff;font-weight:700;border-color:#2563eb}
 .coeffs{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
-.coeffs label{font-family:'Courier New',monospace;font-size:13px;color:#b9cfbc;text-align:center}
-.coeffs input{width:76px;display:block;margin-top:4px;font-family:'Courier New',monospace;font-size:17px;padding:9px 6px;text-align:center;border:1px solid #8fb59b;border-radius:6px;background:#fdf6dd;color:#22302a}
-.err{color:#ffb3a0;font-weight:700;min-height:24px;margin-top:8px}
+.coeffs label{font-family:'Courier New',monospace;font-size:13px;color:#4b5563;text-align:center}
+.coeffs input{width:76px;display:block;margin-top:4px;font-family:'Courier New',monospace;font-size:17px;padding:9px 6px;text-align:center;border:1px solid #93b4e8;border-radius:6px;background:#ffffff;color:#111827}
+.err{color:#b91c1c;font-weight:700;min-height:24px;margin-top:8px}
 .results{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
-.panel{background:#f7f3e3;color:#26332b;border-radius:8px;padding:20px 22px}
-.panel h2{margin-top:0;color:#2b3d34}
+.panel{background:#f8fafc;color:#1c2733;border:1px solid #dbe3ee;border-radius:10px;padding:20px 22px}
+.panel h2{margin-top:0;color:#111827}
 .roots{font-family:'Courier New',monospace;font-size:19px;line-height:1.9}
-.roots b{color:#8a5a12}
-.fact{font-family:'Courier New',monospace;font-size:16px;background:#efe7c8;border-radius:6px;padding:10px 12px;word-break:break-word}
-.props{font-size:15px}.props td{border-bottom:1px solid #ddd2ab;padding:6px 8px}
-.panel table{background:#fffdf4;color:#26332b}
-.panel th{background:#2b3d34;color:#fdf6dd}
-.panel td{color:#26332b;border-color:#ddd2ab}
-canvas{width:100%;height:auto;background:#fbfaf2;border:1px solid #d8d2b8;border-radius:6px}
+.roots b{color:#b45309}
+.fact{font-family:'Courier New',monospace;font-size:16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px 12px;word-break:break-word;color:#1e3a5f}
+.props{font-size:15px}.props td{border-bottom:1px solid #dbe3ee;padding:6px 8px}
+.panel table{background:#ffffff;color:#1c2733}
+.panel th{background:#1e40af;color:#ffffff}
+.panel td{color:#1c2733;border-color:#dbe3ee}
+canvas{width:100%;height:auto;background:#ffffff;border:1px solid #c7d2e0;border-radius:6px}
 .steps{font-family:'Courier New',monospace;font-size:15px;line-height:1.9;white-space:pre-wrap}
-.btns button{background:#2b3d34;border:0;color:#fdf6dd;border-radius:6px;padding:10px 20px;font-weight:700;margin:4px 4px 0 0}
+.btns button{background:#1e40af;border:0;color:#ffffff;border-radius:6px;padding:10px 20px;font-weight:700;margin:4px 4px 0 0}
 .evalrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.evalrow input{width:90px;font-family:'Courier New',monospace;font-size:16px;padding:8px;border:1px solid #8fb59b;border-radius:6px}
-h2{color:#fdf6dd;margin-top:36px}
-table{width:100%;border-collapse:collapse;margin:12px 0;background:#2b3d34;color:#e8f0e9}
-th,td{border:1px solid #43584c;padding:9px 11px;text-align:left;font-size:15px}
-td{color:#e8f0e9}
-th{background:#182420;color:#fdf6dd}
-details{background:#2b3d34;color:#e8f0e9;border:1px solid #43584c;border-radius:8px;padding:13px 16px;margin:10px 0}
-.board{color:#e8f0e9}
-summary{font-weight:700;cursor:pointer;color:#fdf6dd}
-footer{background:#182420;color:#b9cfbc;text-align:center;padding:22px 14px;font-size:14px;border-top:3px solid #d9b45b}
-footer a{color:#d9b45b;margin:0 8px}
+.evalrow input{width:90px;font-family:'Courier New',monospace;font-size:16px;padding:8px;border:1px solid #93b4e8;border-radius:6px;background:#ffffff;color:#111827}
+h2{color:#111827;margin-top:36px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#ffffff;color:#1c2733}
+th,td{border:1px solid #c7d2e0;padding:9px 11px;text-align:left;font-size:15px}
+td{color:#1c2733}
+tr:nth-child(even) td{background:#f8fafc}
+th{background:#1e40af;color:#ffffff}
+details{background:#f8fafc;color:#1c2733;border:1px solid #dbe3ee;border-radius:8px;padding:13px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;color:#111827}
+a{color:#1d4ed8}
+footer{background:#f8fafc;color:#4b5563;text-align:center;padding:22px 14px;font-size:14px;border-top:3px solid #2563eb}
+footer a{color:#1d4ed8;margin:0 8px}
 @media(max-width:760px){.results{grid-template-columns:1fr}h1{font-size:28px}}
 """
 JS=r"""
@@ -191,10 +192,10 @@ function drawGraph(c,groups){
  if(ymax-ymin<4){ymax+=2;ymin-=2}
  ymin=Math.min(ymin,-1);ymax=Math.max(ymax,1);
  const X=x=>40+(x-xmin)/(xmax-xmin)*(W-60),Y=y=>20+(ymax-y)/(ymax-ymin)*(H-50);
- ctx.strokeStyle='#e3ddc2';ctx.lineWidth=1;
+ ctx.strokeStyle='#e5e7eb';ctx.lineWidth=1;
  for(let gx=Math.ceil(xmin);gx<=xmax;gx++){ctx.beginPath();ctx.moveTo(X(gx),10);ctx.lineTo(X(gx),H-30);ctx.stroke()}
  for(let gy=Math.ceil(ymin);gy<=ymax;gy++){if(gy%(Math.max(1,Math.round((ymax-ymin)/8)))!==0)continue;ctx.beginPath();ctx.moveTo(40,Y(gy));ctx.lineTo(W-20,Y(gy));ctx.stroke()}
- ctx.strokeStyle='#8a947f';ctx.lineWidth=1.6;
+ ctx.strokeStyle='#9ca3af';ctx.lineWidth=1.6;
  ctx.beginPath();ctx.moveTo(40,Y(0));ctx.lineTo(W-20,Y(0));ctx.stroke();
  ctx.beginPath();ctx.moveTo(X(0),10);ctx.lineTo(X(0),H-30);ctx.stroke();
  ctx.strokeStyle='#2b6cb0';ctx.lineWidth=2.6;ctx.beginPath();let pen=false;
@@ -206,7 +207,7 @@ function drawGraph(c,groups){
  real.forEach(r=>{ctx.beginPath();ctx.arc(X(r),Y(0),5,0,7);ctx.fill();ctx.fillText(fmt(r),X(r)-8,Y(0)+20)});
  ctx.fillStyle='#8a5a12';let yi=c[c.length-1];
  if(yi>=ymin&&yi<=ymax){ctx.beginPath();ctx.arc(X(0),Y(yi),5,0,7);ctx.fill();ctx.fillText(fmt(yi),X(0)+9,Y(yi)-6)}
- ctx.fillStyle='#5a6b5e';ctx.fillText('x',W-32,Y(0)-8);ctx.fillText('y',X(0)+8,22)}
+ ctx.fillStyle='#4b5563';ctx.fillText('x',W-32,Y(0)-8);ctx.fillText('y',X(0)+8,22)}
 function render(){
  try{
   $('err').textContent='';
@@ -259,7 +260,7 @@ $('shareBtn').onclick=()=>{if(navigator.share)navigator.share({title:document.ti
 let startEq=new URLSearchParams(location.search).get('eq');
 if(startEq){$('eq').value=startEq;$('solve').click()}else{buildCoeffs();render()}
 """
-LOGO='<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#2b3d34"/><path d="M6 30 Q14 30 17 14 Q19 5 24 5 Q31 5 33 12" fill="none" stroke="#d9b45b" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="29" r="2.6" fill="#fdf6dd"/><circle cx="28" cy="29" r="2.6" fill="#fdf6dd"/><line x1="5" y1="29" x2="35" y2="29" stroke="#8fb59b" stroke-width="1.6"/></svg>'
+LOGO='<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#ffffff" stroke="#c7d2e0"/><path d="M6 30 Q14 30 17 14 Q19 5 24 5 Q31 5 33 12" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="29" r="2.6" fill="#dc2626"/><circle cx="28" cy="29" r="2.6" fill="#dc2626"/><line x1="5" y1="29" x2="35" y2="29" stroke="#9ca3af" stroke-width="1.6"/></svg>'
 def page(title,desc,body,path="/"):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -299,7 +300,7 @@ home=f"""<main class="wrap">
 <p><b>Factored form</b></p><div class="fact" id="fact"></div>
 <div class="btns"><button id="copyBtn">Copy result</button><button id="shareBtn">Share</button></div>
 <div class="evalrow"><label for="evalX">Evaluate at x =</label><input type="number" step="any" id="evalX" value="2">
-<button id="evalBtn" style="background:#2b3d34;color:#fdf6dd;border:0;border-radius:6px;padding:9px 16px;font-weight:700">Evaluate</button>
+<button id="evalBtn" style="background:#1e40af;color:#ffffff;border:0;border-radius:6px;padding:9px 16px;font-weight:700">Evaluate</button>
 <span id="evalOut"></span></div></section>
 <section class="panel"><h2>Graph</h2><canvas id="graph" width="640" height="440"></canvas>
 <p>Red dots are real roots, where the curve meets the x-axis. The gold dot is the y-intercept.</p></section>
@@ -347,7 +348,7 @@ for rel,html in pages.items():
     p=os.path.join(OUT,rel);os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,"w").write(html)
 open(os.path.join(OUT,"404.html"),"w").write(simple("About","That page was not found."))
-open(os.path.join(OUT,"favicon.svg"),"w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="7" fill="#22302a"/><path d="M6 30 Q14 30 17 14 Q19 5 24 5 Q31 5 33 12" fill="none" stroke="#d9b45b" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="29" r="2.6" fill="#fdf6dd"/><circle cx="28" cy="29" r="2.6" fill="#fdf6dd"/><line x1="5" y1="29" x2="35" y2="29" stroke="#8fb59b" stroke-width="1.6"/></svg>')
+open(os.path.join(OUT,"favicon.svg"),"w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="7" fill="#ffffff"/><path d="M6 30 Q14 30 17 14 Q19 5 24 5 Q31 5 33 12" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="29" r="2.6" fill="#dc2626"/><circle cx="28" cy="29" r="2.6" fill="#dc2626"/><line x1="5" y1="29" x2="35" y2="29" stroke="#9ca3af" stroke-width="1.6"/></svg>')
 urls=[BASE+"/",BASE+"/about/",BASE+"/privacy/",BASE+"/terms/"]
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
  "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)+"</urlset>\n")
